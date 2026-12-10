@@ -340,7 +340,7 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 .flip .flab,.book3 .flab{display:none}
 .film button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 </style>
-<section class="film" id="film"><div class="vw" id="vw"><video id="vid" src="img/film1080.mp4" muted loop playsinline preload="metadata" poster="img/filmposter.jpg"></video></div>
+<section class="film" id="film"><div class="vw" id="vw"><video id="vid" muted loop playsinline preload="none" poster="img/filmposter.jpg"></video></div>
 <div class="lab"><div class="kick">宣傳影片</div><h2>看它動起來</h2><small>完整版・74 秒</small></div>
 <button type="button" id="snd">開聲音</button></section>
 
@@ -368,7 +368,16 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,18px);color:var(--m
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(()=>{const v=document.getElementById('vid'),u='img/film/film.m3u8';
+ if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:16});h.loadSource(u);h.attachMedia(v);window.__hls=h}
+ else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u}
+ else{v.src='img/film/seg00.mp4'}
+})();
+</script>
+
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
