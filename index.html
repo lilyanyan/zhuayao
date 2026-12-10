@@ -4,25 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>抓藥｜中醫方劑卡牌遊戲</title>
-<meta name="claude:search" content="抓藥是一套給中醫系學生的方劑卡牌遊戲的作品網頁。一頁式滑順捲動：開場是一整面會依序拉開的百子櫃抽屜牆，接著是玩法動畫、橫向滑動的產品展示、翻開的方劑卡、數字動畫與宣傳影片。深色木紋、朱紅與玫瑰金配色，像產品發表會的捲動敘事網站。">
+<meta name="claude:search" content="抓藥是一套給中醫系學生的方劑卡牌遊戲的作品網頁。一頁式滑順捲動：開場是一整面會依序拉開的百子櫃抽屜牆，接著是玩法動畫、橫向滑動的產品展示、翻開的方劑卡、數字動畫與介紹影片。深色木紋、朱紅與玫瑰金配色，像產品發表會的捲動敘事網站。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE 深夜的藥鋪發表會：沉、暖、有儀式感，動作慢而滑
-   IDEA 整個網站就是一座百子櫃：開場拉開一整面抽屜，每一段都是從抽屜裡拿出來的東西
-   PICTURE 抽屜牆、實品渲染與實拍、會飛的藥牌、翻開的方劑卡
-   COLOUR 胡桃木黑 #0f0b08、木色 #2a1c13、米紙 #f1e6d0、朱紅 #c8372d、玫瑰金 #e0a68c
-   TYPE Noto Serif TC 900 超大標＋Noto Sans TC；LAYOUT 釘住的捲動場景＋橫向畫廊 */
-:root{color-scheme:dark;--bg:#0f0b08;--wood:#2a1c13;--wood2:#3b2719;--paper:#f1e6d0;--ink:#efe4d1;--mute:#ad9a82;--red:#c8372d;--rose:#e0a68c;--line:rgba(241,230,208,.13)}
+
+:root{color-scheme:dark;--brass:#c6a26b;--bg:#0f0b08;--wood:#2a1c13;--wood2:#3b2719;--paper:#f1e6d0;--ink:#efe4d1;--mute:#ad9a82;--red:#c8372d;--rose:#e0a68c;--line:rgba(241,230,208,.13)}
 *{box-sizing:border-box;min-width:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;line-height:1.05;text-wrap:balance}
 img,video{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
-.kick{color:var(--rose);font-size:14px;letter-spacing:.25em;margin-bottom:16px}
+.kick{display:flex;align-items:center;gap:14px;color:var(--brass);font-size:13px;letter-spacing:.42em;margin-bottom:22px}.kick::before{content:"";width:38px;height:1px;background:currentColor;opacity:.75;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:url(img/grain.png) 0 0/180px;opacity:.06;mix-blend-mode:overlay}
+</style>
+<style>
+/* 高級感：收斂字重、拉開字距、細線分隔 */
+.pain h2,.idea h2,.mini h2,.set .intro h2,.learn h2,.story h2,.film h2,.rule h2{font-weight:700;letter-spacing:.03em;line-height:1.12}
+.pn h3,.st h3,.test h3{font-weight:700;letter-spacing:.04em}
+.lg b,.tl b{font-weight:700}
+.pain,.idea,.rule,.mini,.learn,.story{border-top:1px solid rgba(198,162,107,.16)}
+.learn{border-top:0}
+.pn .no{color:var(--brass);font-weight:500;letter-spacing:.35em}
+.pn li::before{background:var(--brass)}
+#snd,.again{border:1px solid var(--brass)!important;background:rgba(15,11,8,.72)!important;color:var(--paper)!important;font:500 15px "Noto Serif TC"!important;letter-spacing:.3em!important;border-radius:2px!important;min-height:50px;padding:0 28px!important;transition:background .4s,color .4s}
+#snd:hover,.again:hover{background:var(--brass)!important;color:#1a110b!important}
+.watch{margin-top:30px;min-height:50px;padding:0 26px;border:1px solid var(--brass);border-radius:2px;background:rgba(15,11,8,.55);color:var(--paper);font:500 15px "Noto Serif TC";letter-spacing:.3em;cursor:pointer;transition:background .4s,color .4s;backdrop-filter:blur(4px)}
+.watch:hover{background:var(--brass);color:#1a110b}.watch:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+/* 名詞小卡 */
+.term{border-bottom:1px dashed currentColor;cursor:help;padding-bottom:1px;white-space:nowrap}
+.term:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+#tip{position:fixed;z-index:95;max-width:280px;padding:14px 16px 13px;background:#f1e6d0;color:#26190f;font-size:14px;line-height:1.65;border-top:3px solid #b3352b;box-shadow:0 18px 40px #000b;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .25s,transform .25s}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font:700 16px "Noto Serif TC";letter-spacing:.15em;margin-bottom:4px;color:#b3352b}
+.mini .real{display:inline-block;margin-top:10px;color:var(--paper);font-size:15px;border-left:2px solid var(--brass);padding-left:12px}
 </style>
 </head>
 <body>
@@ -43,8 +59,8 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 @media(max-width:760px){nav a{display:none}}
 </style>
 <div id="load"><div class="s">抓<br>藥</div><div class="p">開 櫃 中</div></div>
-<div id="cur"></div><div id="bar"></div>
-<nav><b>抓藥</b><a href="#play">玩法</a><a href="#mini">試玩</a><a href="#set">一整套</a><a href="#learn">學習</a><a href="#story">歷程</a><a href="#film">影片</a></nav>
+<div id="bar"></div><div id="tip" role="tooltip"></div>
+<nav><b>抓藥</b><a href="#rule">玩法</a><a href="#film">影片</a><a href="#mini">試玩</a><a href="#set">一整套</a><a href="#learn">學習</a><a href="#story">歷程</a></nav>
 
 <style>
 .wall{position:relative;height:100svh;overflow:hidden;background:#0a0705;perspective:1200px}
@@ -69,15 +85,15 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 </style>
 <section class="wall" id="wall">
 <div class="hero"><img src="img/hero.jpg" alt="抓藥整套產品：百子櫃、藥斗卡托、方劑卡與玫瑰金銅錢"></div>
-<div class="ht"><h1 id="ttl"><span>抓</span><span>藥</span></h1><div class="tag" id="tg">把中藥鋪搬上桌</div><div class="sm" id="sm">中醫方劑卡牌遊戲 ・ 2–4 人 ・ 20–30 分鐘 ・ 120 首常用方</div></div>
+<div class="ht"><h1 id="ttl"><span>抓</span><span>藥</span></h1><div class="tag" id="tg">把中藥鋪搬上桌</div><div class="sm" id="sm">中醫方劑卡牌遊戲 ・ 2–4 人 ・ 20–30 分鐘 ・ 120 首常用方</div><button type="button" class="watch" id="watch">▶　觀看介紹影片</button></div>
 <div class="doors"><div class="door l" id="dl"></div><div class="door r" id="dr"></div></div>
 <div class="cue">往下捲　拉開藥櫃</div>
 </section>
 
 <style>
 .mq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;background:#140e0a}
-.mq .row{display:flex;gap:48px;white-space:nowrap;width:max-content;font:700 clamp(26px,3.4vw,44px) "Noto Serif TC";color:#5a4433}
-.mq .row b{color:var(--rose);font-weight:700}
+.mq .row{display:flex;gap:56px;white-space:nowrap;width:max-content;font:500 clamp(20px,2.4vw,30px) "Noto Serif TC";letter-spacing:.2em;color:#4a382a}
+.mq .row b{color:var(--brass);font-weight:500}
 </style>
 <div class="mq"><div class="row" id="mq"></div></div>
 
@@ -90,8 +106,8 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 .pain .em{color:var(--red)}
 .pain p{color:var(--mute);max-width:32em;margin-top:30px;font-size:clamp(16px,1.6vw,19px)}
 </style>
-<section class="pain"><div class="fl" id="fl" aria-hidden="true"></div><div class="wrap">
-<div class="kick">問題</div>
+<section class="pain"><div class="wrap">
+<div class="kick">壹　問題</div>
 <h2 id="painT" data-split>一百二十首方劑，<br><span class="em">背了又忘？</span></h2>
 <p class="fade">中醫系學生要背熟上百首方劑的組成。四物湯是哪四味？小柴胡湯有幾味？翻書、抄寫、考完就忘。</p>
 </div></section>
@@ -104,9 +120,50 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 .idea p{position:relative;color:var(--mute);max-width:34em;margin:28px auto 0}
 </style>
 <section class="idea" id="idea"><div class="bgw" id="ideaBg"></div><div class="wrap">
-<div class="kick">設計概念</div>
+<div class="kick">貳　設計概念</div>
 <h2><span id="i1">先收藥，</span><span class="b" id="i2">再找方。</span></h2>
 <p class="fade">玩家扮演藥鋪學徒：桌上攤開待配的方劑，輪流抓藥材牌，湊齊一首方的全部藥材，就能成方得分。為了贏，你會一直在腦中比對「這首方還缺哪一味」。</p>
+</div></section>
+
+<style>
+.rule{position:relative;padding:18vh 0 20vh;background:radial-gradient(ellipse at 50% 20%,#24180f,#0f0b08 70%)}
+.rule .hd{text-align:center}
+.rule .hd .kick{justify-content:center}
+.rule h2{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:.04em}
+.rule .sub{color:var(--mute);margin-top:18px}
+.rxp::before{content:"";position:absolute;inset:0;background:url(img/grain.png) 0 0/220px;opacity:.22;pointer-events:none}.rxp>*{position:relative}
+.rxp{position:relative;max-width:900px;margin:9vh auto 0;padding:60px 68px 56px;color:#26190f;background:#f1e6d0;box-shadow:inset 0 0 0 12px #f1e6d0,inset 0 0 0 14px #b3352b,inset 0 0 0 18px #f1e6d0,inset 0 0 0 19px #b3352b,0 50px 120px #000d;border-radius:3px}
+.rxp .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #26190f;padding-bottom:14px}
+.rxp .top b{font:700 30px "Noto Serif TC";letter-spacing:.6em;color:#b3352b}
+.rxp .top span{font-size:14px;letter-spacing:.2em;color:#6b5442}
+.rxp .pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px;padding:16px 0 22px;border-bottom:1px solid #26190f33;font-size:15px;color:#4a3628}
+.rxp .pt i{font-style:normal;color:#8a7461;margin-right:8px}
+.rxp .nm{display:flex;align-items:baseline;gap:18px;padding:26px 0 8px}
+.rxp .nm b{font:700 clamp(40px,5vw,60px)/1 "Noto Serif TC";letter-spacing:.12em}
+.rxp .nm span{color:#6b5442;font:500 18px "Noto Serif TC";letter-spacing:.2em}
+.rxp .ln{display:grid;grid-template-columns:58px minmax(0,1fr);gap:26px;align-items:start;padding:20px 0;border-bottom:1px solid #26190f26}
+.rxp .ln:last-of-type{border-bottom:0}
+.rxp .ln em{font:700 19px/1.15 "Noto Serif TC";font-style:normal;writing-mode:vertical-rl;letter-spacing:.35em;background:#b3352b;color:#f6ebd5;padding:12px 0;width:44px;text-align:center;justify-self:start}
+.rxp .ln p{margin:0;font-size:18px;line-height:1.85;color:#2f2117}
+.rxp .ln p b{font-weight:700;color:#26190f}
+.rxp .ft{display:flex;justify-content:flex-end;align-items:center;gap:22px;margin-top:26px;padding-top:18px;border-top:2px solid #26190f}
+.rxp .ft span{font:500 17px "Noto Serif TC";letter-spacing:.3em;color:#4a3628}
+.rxp .sl{width:92px;height:92px;display:grid;place-items:center;background:#b3352b;color:#f6ebd5;font:900 28px/1.05 "Noto Serif TC";text-align:center;transform:rotate(-6deg);box-shadow:inset 0 0 0 4px #b3352b,inset 0 0 0 6px #f6ebd5aa;mix-blend-mode:multiply}
+@media(max-width:760px){.rxp .nm{flex-direction:column;align-items:flex-start;gap:8px}.rxp .nm b{font-size:40px}.rxp .nm span{font-size:15px}.rxp{padding:38px 24px 32px}.rxp .pt{grid-template-columns:1fr}.rxp .ln{grid-template-columns:40px minmax(0,1fr);gap:14px}.rxp .ln em{width:34px;font-size:16px}.rxp .ln p{font-size:16px}.rxp .top b{font-size:22px;letter-spacing:.4em}}
+</style>
+<section class="rule" id="rule"><div class="wrap">
+<div class="hd"><div class="kick">參　怎麼玩</div><h2 data-split>一張藥方，看懂怎麼玩</h2><p class="sub fade">把遊戲規則寫成一帖處方；虛線標示的名詞，點一下即可看到說明。</p></div>
+<article class="rxp" aria-label="抓藥遊戲規則處方箋">
+<div class="top"><b>處方箋</b><span>抓藥藥鋪　No. 120</span></div>
+<div class="pt"><div><i>病人</i>中醫系學生</div><div><i>人數</i>2–4 人</div><div><i>時間</i>一局 20–30 分鐘</div></div>
+<div class="nm"><b>抓藥方</b><span>先收藥，再找方</span></div>
+<div class="ln"><em>主治</em><p>一百二十首方劑，<b>背了又忘</b>。四物湯是哪四味？小柴胡湯有幾味？翻書、抄寫，考完就忘。</p></div>
+<div class="ln"><em>處方</em><p>折疊方劑卡 120 張、藥牌 199 張（含 <span class="term" data-t="藥引子">藥引子</span> 12 張）、玫瑰金銅錢、百子櫃收納一座。</p></div>
+<div class="ln"><em>用法</em><p>桌上翻開 10 張 <span class="term" data-t="方劑列">方劑卡</span>，大家搶著湊。每回合抓 <b>3 張</b>藥牌，插上自己的 <span class="term" data-t="藥斗">藥斗</span>；湊齊某一首方的全部藥材，唸出方名和組成、亮牌，就是 <span class="term" data-t="成方">成方</span>。</p></div>
+<div class="ln"><em>禁忌</em><p>別人成方時，誰都可以喊 <span class="term" data-t="質疑">質疑</span>，翻開方劑卡內頁核對。說錯就是 <span class="term" data-t="放炮">放炮</span>，這次成方不算。</p></div>
+<div class="ln"><em>療效</em><p>得分＝<b>藥味數＋3</b>。有人到 <b>12 分</b>，打完這一輪，分數最高的人贏。玩一局，就把方子組一輪。</p></div>
+<div class="ft"><span>醫師　陳昱諺</span><div class="sl" id="rxSeal">抓<br>藥</div></div>
+</article>
 </div></section>
 
 <style>
@@ -130,12 +187,12 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 </style>
 <section class="play" id="play"><div class="in">
 <div>
-<div class="kick">一回合怎麼玩</div>
+<div class="kick">肆　一回合怎麼玩</div>
 <div class="steps">
-<div class="st"><div class="n">一</div><h3>開櫃擺方</h3><p>翻開 10 張方劑卡排成一列，越左越舊；旁邊翻開 5 張藥牌當「藥櫃區」。</p></div>
-<div class="st"><div class="n">二</div><h3>抓三味藥</h3><p>每回合一張一張抓 3 張，插上自己的藥斗。藥櫃區拿走一張，立刻補一張。</p></div>
+<div class="st"><div class="n">一</div><h3>開櫃擺方</h3><p>翻開 10 張方劑卡排成 <span class="term" data-t="方劑列">方劑列</span>，越左越舊；旁邊翻開 5 張藥牌當 <span class="term" data-t="藥櫃區">藥櫃區</span>。</p></div>
+<div class="st"><div class="n">二</div><h3>抓三張藥牌</h3><p>每回合一張一張抓 3 張，插上自己的 <span class="term" data-t="藥斗">藥斗</span>。藥櫃區拿走一張，立刻補一張。</p></div>
 <div class="st"><div class="n">三</div><h3>湊齊，成方！</h3><p>湊齊一首方的全部藥材，唸出方名與組成、亮牌。四物湯：當歸、川芎、白芍、熟地黃。</p></div>
-<div class="st"><div class="n">四</div><h3>翻開驗方，拿錢</h3><p>對手可以喊「質疑」，翻開方劑卡內頁當場核對。得分＝藥味數＋3，先到 12 分的人贏。</p></div>
+<div class="st"><div class="n">四</div><h3>翻開驗方，拿錢</h3><p>對手可以喊 <span class="term" data-t="質疑">質疑</span>，翻開方劑卡內頁當場核對。得分＝藥味數＋3；有人到 12 分，打完這一輪，分數最高的人贏。</p></div>
 </div>
 <div class="pg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
 </div>
@@ -150,6 +207,24 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 <div class="coin" id="k1"></div><div class="coin" id="k2"></div><div class="coin" id="k3"></div>
 </div>
 </div></section>
+
+
+<style>
+.film{position:relative;height:100svh;display:grid;place-items:center;overflow:hidden}
+.film .vw{position:relative;width:100%;height:100%;clip-path:inset(18% 22% round 18px)}
+.film video{width:100%;height:100%;object-fit:cover;background:#000}
+.film .lab{position:absolute;left:max(5vw,18px);bottom:7vh;z-index:2}
+.film h2{font-size:clamp(44px,7vw,100px);font-weight:900;text-shadow:0 4px 30px #000}
+.film small{color:var(--mute);font-size:13px}
+.film button{position:absolute;right:max(5vw,18px);bottom:7vh;z-index:2;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid var(--paper);background:#0f0b08aa;color:var(--paper);font:500 15px "Noto Sans TC";cursor:pointer}
+.film #full{right:auto;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);min-height:64px;padding:0 30px;font-size:17px;background:#c8372dcc;border-color:#c8372d;backdrop-filter:blur(6px)}
+@media(max-width:860px){.film video{object-fit:contain}}
+.flip .flab,.book3 .flab{display:none}
+.film button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+</style>
+<section class="film" id="film"><div class="vw" id="vw"><video id="vid" muted loop playsinline preload="none" poster="img/filmposter.jpg"></video></div>
+<div class="lab"><div class="kick">伍　介紹影片</div><h2>看它動起來</h2><small>從開櫃、抓藥到成方，一局抓藥的樣子</small></div>
+<button type="button" id="snd">開聲音</button></section>
 
 <style>
 .mini{position:relative;padding:16vh 0;background:radial-gradient(ellipse at 70% 40%,#2a1c13,#0f0b08 65%)}
@@ -180,7 +255,7 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 @media(max-width:860px){.mg{grid-template-columns:1fr}.cab2{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <section class="mini" id="mini"><div class="wrap">
-<div class="kick">換你抓藥</div>
+<div class="kick">陸　換你抓藥</div>
 <h2 data-split>櫃子給你，抓一帖試試</h2>
 <div class="mg">
 <div class="rx" id="rx"><div class="rxh"><small id="rxn">第 1 帖</small><b id="rxt">四物湯</b><span id="rxw"></span></div>
@@ -189,7 +264,7 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 <button type="button" id="nx">換一帖</button><div class="stamp" id="stamp">成方</div></div>
 <div class="cab2" id="cab2" aria-label="藥櫃，點抽屜抓藥"></div>
 </div>
-<p class="hint">點抽屜抓藥：抓對了，藥會飛進方子裡；抓錯了，抽屜會把它退回去。湊齊就蓋章成方。</p>
+<p class="hint">點抽屜抓藥：抓對了，藥會飛進方子裡；抓錯了，抽屜會把它退回去。湊齊就蓋章成方。<br><span class="real">這裡先體驗「湊方」的感覺；真正的遊戲是從牌堆抓牌、跟對手搶同一首方。</span></p>
 </div></section>
 
 <style>
@@ -246,13 +321,13 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 @media(max-width:860px){.book3,.flip{margin-bottom:44px}.set{height:auto}.set .track{position:relative;flex-direction:column;padding:12vh 18px;gap:12vh}.set .intro,.pn{flex:auto;width:100%}.pn{grid-template-columns:1fr}}
 </style>
 <section class="set" id="set"><div class="track" id="track">
-<div class="intro"><div class="kick">一整套產品</div><h2>一間迷你<br>中藥鋪</h2><p>每一件配件都來自藥鋪：百子櫃、藥斗、銅錢、方劑小冊。從造型、材質到公差，都是為這張桌子設計的。往下捲，櫃子往旁邊滑。</p></div>
+<div class="intro"><div class="kick">柒　一整套產品</div><h2>一間迷你<br>中藥鋪</h2><p>每一件配件都來自藥鋪：百子櫃、藥斗、銅錢、方劑小冊。從造型、材質到公差，都是為這張桌子設計的。</p></div>
 <div class="pn"><div class="pic swap" id="cab"><img src="img/cab_closed.jpg" alt="收納櫃關上"><img id="cabOpen" src="img/cab_open.jpg" alt="收納櫃抽屜打開" style="opacity:0"></div>
-<div><div class="no">01</div><h3>百子櫃收納</h3><p>藥牌、方劑、銅錢各一個抽屜，底座抽屜放說明書。</p><ul><li>櫃底凸榫定位，可以疊高或並排</li><li>抽屜四周各留 0.5 mm，推拉順手</li><li>櫃身 MTN94 RV100、抽屜 RV138</li></ul></div></div>
+<div><div class="no">01</div><h3>百子櫃收納</h3><p>藥牌、方劑、銅錢各一個抽屜，底座抽屜放說明書。</p><ul><li>櫃底凸榫定位，可以疊高或並排</li><li>抽屜四周各留 0.5 mm，推拉順手</li><li>櫃身深咖啡、抽屜原木色，雙色噴漆</li></ul></div></div>
 <div class="pn"><div class="pic flip" id="flip"><div class="fw"><div class="shd" id="shd"></div><div class="cardw" id="cardw"><div class="bs" id="bs"><img class="face pR" src="img/finR.jpg" alt="方劑卡內頁右：處方組成"><img class="face pB" src="img/foutL.jpg" alt="方劑卡背面"></div><div class="cv" id="cv"><img class="face fr" src="img/fcover.jpg" alt="四物湯方劑卡封面"><img class="face bk" src="img/finL.jpg" alt="方劑卡內頁左：功效主治"></div></div></div><div class="flab" id="flab">封面</div></div>
 <div><div class="no">02</div><h3>折疊方劑卡</h3><p>封面只寫方名、味數和分數，組成藏在內頁，要自己回想。</p><ul><li>120 張，內頁左功效主治、右處方</li><li>102 首對照衛福部「基準方」</li><li>沒有藥牌的藥標「引」，用藥引子代替</li></ul></div></div>
 <div class="pn"><div class="pic"><div class="fan" id="fan"></div></div>
-<div><div class="no">03</div><h3>藥牌</h3><p>藥牌頂端依功效分類上色，插上藥斗一眼看出類別；靠背斜 14°，牌立著不倒。</p><ul><li>187 張藥牌、124 味藥＋12 張藥引子</li><li>越常用的藥，牌越多</li></ul></div></div>
+<div><div class="no">03</div><h3>藥牌</h3><p>藥牌頂端依功效分類上色，插上藥斗一眼看出類別；靠背斜 14°，牌立著不倒。</p><ul><li>共 199 張：124 味藥 187 張，加上 12 張藥引子</li><li>越常用的藥，牌越多</li></ul></div></div>
 <div class="pn"><div class="pic coinst" id="coinst" style="aspect-ratio:4/3"><div class="flr"></div><div class="csh s5" id="sh5"></div><div class="csh s1" id="sh1"></div><div class="cn c5" id="cn5" role="img" aria-label="抓藥五錢，旋轉中"></div><div class="cn c1" id="cn1" role="img" aria-label="抓藥一錢，旋轉中"></div><span class="dim d5">五錢・30 mm</span><span class="dim d1">一錢・24 mm</span></div>
 <div><div class="no">04</div><h3>銅錢</h3><p>方孔錢正面凸字「抓藥一錢」「抓藥五錢」，噴上玫瑰金，帶古銅金的光澤。</p><ul><li>一錢 24 mm、五錢 30 mm，一摸就分得出</li><li>一錢 1 分、五錢 5 分</li></ul></div></div>
 <div class="pn"><div class="pic book3" id="book3" style="aspect-ratio:4/3"><div class="b3w"><div class="bshd" id="bshd"></div><div class="bkw" id="bkw"><i class="stp" style="top:24%"></i><i class="stp" style="top:67%"></i><div class="lf" id="lf3"><img class="face" src="img/rb7.jpg" alt="說明書第 7 頁：常見問題"></div><div class="lf" id="lf2"><img class="face" src="img/rb5.jpg" alt="說明書第 5 頁：方劑與棄牌"><img class="face bk" src="img/rb6.jpg" alt="說明書第 6 頁：計分與勝負"></div><div class="lf" id="lf1"><img class="face" src="img/rb3.jpg" alt="說明書第 3 頁：準備"><img class="face bk" src="img/rb4.jpg" alt="說明書第 4 頁：輪到你"></div><div class="lf" id="lf0"><img class="face" src="img/rb1.jpg" alt="遊戲說明書封面"><img class="face bk" src="img/rb2.jpg" alt="說明書第 2 頁：開始之前"></div></div></div><div class="flab" id="blab">遊戲說明書・A6 八頁</div></div>
@@ -273,7 +348,7 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 @media(max-width:900px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.lg{grid-template-columns:1fr}}
 </style>
 <section class="learn" id="learn"><div class="wrap">
-<div class="kick">為什麼玩了會記得</div>
+<div class="kick">捌　為什麼玩了會記得</div>
 <h2 data-split>玩一局，就把方子組一輪</h2>
 <div class="lg">
 <div class="fade"><em>回</em><b>主動回想</b><p>方劑卡不印組成，每抓一張牌，都要在腦中比對「還缺哪一味」。</p></div>
@@ -308,14 +383,14 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 @media(max-width:860px){.tl>div:last-child::before{background:var(--red);border-color:var(--red)}.tl{grid-template-columns:1fr;gap:20px}.tl .rail{display:none}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.test{grid-template-columns:1fr}}
 </style>
 <section class="story" id="story"><div class="wrap">
-<div class="kick">設計歷程</div>
+<div class="kick">玖　設計歷程</div>
 <h2 data-split>五次轉向，才找到「抓藥」</h2>
 <div class="tl" id="tl"><div class="rail" aria-hidden="true"><i class="fill" id="tlFill"></i><i class="run"></i></div>
 <div class="fade"><b>醫病比手畫腳</b><span>訪談中醫師後的第一個概念</span></div>
 <div class="fade"><b>三不猴</b><span>看、聽、說各缺一的認藥遊戲</span></div>
 <div class="fade"><b>翻翻樂</b><span>翻線索卡猜藥材</span></div>
 <div class="fade"><b>麻將組方</b><span>藥材牌湊成方劑</span></div>
-<div class="fade"><b>抓藥</b><span>卡牌收集組方，規則再修 6 版</span></div>
+<div class="fade"><b>抓藥</b><span>卡牌收集組方，定案後規則再修訂 6 版</span></div>
 </div>
 <div class="nums">
 <div class="fade"><b data-n="3000">0</b><span>局電腦模擬，抓出規則漏洞</span></div>
@@ -324,25 +399,10 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 <div class="fade"><b data-n="102">0</b><span>首對照衛福部基準方</span></div>
 </div>
 <div class="test"><div class="duo fade"><img src="img/h3.jpg" alt="白芍藥牌"><img src="img/joker.jpg" alt="藥引子"></div>
-<div class="fade"><h3>和中醫系學生一起改出來</h3><p>先用紙本原型小比例試玩，確認可行；再找中醫系同學實戰、討論，「問 → 改 → 再問」反覆修。方劑常超過 10 味，麻將牌不夠用，於是改成卡牌加卡托；罕用藥太佔牌，於是加入「藥引子」。</p></div></div>
+<div class="fade"><h3>和中醫系學生一起打磨</h3><p>先用紙本原型小比例試玩，確認可行；再找中醫系同學實戰、討論，「問 → 改 → 再問」反覆修正。方劑常超過 10 味，麻將牌不夠用，於是改成卡牌加卡托；罕用藥太佔牌，於是加入「藥引子」。</p></div></div>
 </div></section>
 
-<style>
-.film{position:relative;height:100svh;display:grid;place-items:center;overflow:hidden}
-.film .vw{position:relative;width:100%;height:100%;clip-path:inset(18% 22% round 18px)}
-.film video{width:100%;height:100%;object-fit:cover;background:#000}
-.film .lab{position:absolute;left:max(5vw,18px);bottom:7vh;z-index:2}
-.film h2{font-size:clamp(44px,7vw,100px);font-weight:900;text-shadow:0 4px 30px #000}
-.film small{color:var(--mute);font-size:13px}
-.film button{position:absolute;right:max(5vw,18px);bottom:7vh;z-index:2;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid var(--paper);background:#0f0b08aa;color:var(--paper);font:500 15px "Noto Sans TC";cursor:pointer}
-.film #full{right:auto;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);min-height:64px;padding:0 30px;font-size:17px;background:#c8372dcc;border-color:#c8372d;backdrop-filter:blur(6px)}
-@media(max-width:860px){.film video{object-fit:contain}}
-.flip .flab,.book3 .flab{display:none}
-.film button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-</style>
-<section class="film" id="film"><div class="vw" id="vw"><video id="vid" muted loop playsinline preload="none" poster="img/filmposter.jpg"></video></div>
-<div class="lab"><div class="kick">宣傳影片</div><h2>看它動起來</h2><small>完整版・74 秒</small></div>
-<button type="button" id="snd">開聲音</button></section>
+
 
 <style>
 .end{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
@@ -357,7 +417,7 @@ nav a{color:#fff;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
 .end .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;color:var(--mute);font-size:15px}
 footer{border-top:1px solid var(--line);padding:26px max(5vw,18px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
-<section class="end"><div class="bgw"></div><div class="rain" id="rain" aria-hidden="true"></div><div class="t wrap">
+<section class="end"><div class="bgw"></div><div class="t wrap">
 <h2 data-split>抓藥</h2>
 <div class="seal" id="seal">百<br>草</div>
 <p class="fade">玩一局，就把方子組一輪。</p>
@@ -394,13 +454,10 @@ if(!window.gsap||!window.ScrollTrigger){done();$$('.ch').forEach(c=>c.style.opac
 gsap.registerPlugin(ScrollTrigger);
 let lenis=null;$('#again').addEventListener('click',()=>lenis?lenis.scrollTo(0,{duration:2.6}):scrollTo({top:0,behavior:'smooth'}));
 if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- lenis=new Lenis({duration:1.25,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);
+ lenis=new Lenis({duration:1.45,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);
  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
  $$('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{duration:1.6})}));
 }
-// 游標
-const cur=$('#cur');addEventListener('pointermove',e=>gsap.to(cur,{x:e.clientX,y:e.clientY,duration:.35,ease:'power3'}));
-addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,img,.dr,.md')));
 gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
 addEventListener('load',()=>setTimeout(done,500));setTimeout(done,2600);
 
@@ -434,20 +491,19 @@ mm.add({big:'(min-width:861px)',small:'(max-width:860px)',ok:'(prefers-reduced-m
    .to(drs,{z:0,scale:1,boxShadow:'0 0 0 #0000',duration:.3,stagger:{each:.02,from:'random'}},.55)
    .to('#dl',{xPercent:-102,duration:1,ease:'power2.inOut'},1.05).to('#dr',{xPercent:102,duration:1,ease:'power2.inOut'},1.05)
    .to('.wall .hero img',{scale:1,duration:1.6,ease:'power2.out'},1.05)
-   .from('#ttl span',{yPercent:110,duration:.6,stagger:.12},1.6).from('#tg,#sm',{opacity:0,y:30,duration:.5,stagger:.1},1.8)
+   .from('#ttl span',{yPercent:110,duration:.6,stagger:.12},1.6).from('#tg,#sm,#watch',{opacity:0,y:30,duration:.5,stagger:.1},1.8)
    .to('.cue',{opacity:0,duration:.2},0);
- // 跑馬燈隨捲動速度
- const mq=gsap.to('#mq',{xPercent:-50,ease:'none',duration:40,repeat:-1});
- ScrollTrigger.create({onUpdate:s=>{gsap.to(mq,{timeScale:1+Math.min(Math.abs(s.getVelocity())/300,6),duration:.2,overwrite:true});gsap.to(mq,{timeScale:1,duration:1.2,delay:.2})}});
+ // 跑馬燈：慢慢走
+ gsap.to('#mq',{xPercent:-50,ease:'none',duration:90,repeat:-1});
  // 逐字亮起
  $$('[data-split]').forEach(el=>gsap.to(el.querySelectorAll('.ch'),{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:el,start:'top 85%',end:'top 35%',scrub:true}}));
- $$('.fade').forEach(el=>gsap.from(el,{opacity:0,y:50,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ $$('.fade').forEach(el=>gsap.from(el,{opacity:0,y:28,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
 
- // 背了又忘：方名往上飄、模糊消失
- $$('#fl span').forEach(sp=>gsap.to(sp,{y:-(80+Math.random()*260),opacity:0,filter:'blur(8px)',ease:'none',scrollTrigger:{trigger:'.pain',start:'top 40%',end:'bottom 40%',scrub:true}}));
- gsap.from('#fl span',{opacity:0,scale:.6,stagger:{each:.05,from:'random'},duration:.8,scrollTrigger:{trigger:'.pain',start:'top 85%'}});
+ // 藥方箋：一行一行寫上，最後蓋章
+ gsap.from('.rxp .ln, .rxp .nm, .rxp .pt',{opacity:0,y:22,duration:1.1,ease:'power2.out',stagger:.14,scrollTrigger:{trigger:'.rxp',start:'top 75%'}});
+ gsap.from('#rxSeal',{scale:2.2,rotation:-18,opacity:0,duration:.7,ease:'back.out(1.8)',scrollTrigger:{trigger:'#rxSeal',start:'top 88%'}});
  // 學習：四個字蓋章
- gsap.from('.lg em',{scale:2.6,rotation:-16,opacity:0,ease:'back.out(2)',duration:.6,stagger:.18,scrollTrigger:{trigger:'.lg',start:'top 80%'}});
+ gsap.from('.lg em',{scale:1.35,opacity:0,ease:'power2.out',duration:1.1,stagger:.16,scrollTrigger:{trigger:'.lg',start:'top 80%'}});
  // 試玩藥櫃浮起
  gsap.from('#cab2',{rotationX:18,y:60,opacity:0,transformPerspective:1200,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#cab2',start:'top 85%'}});
  gsap.from('#rx',{x:-60,rotation:-5,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#rx',start:'top 85%'}});
@@ -466,6 +522,8 @@ mm.add({big:'(min-width:861px)',small:'(max-width:860px)',ok:'(prefers-reduced-m
  step(3,3.6);tp.to(C,{boxShadow:'0 16px 34px #000b',scale:1,top:'56%',duration:.3},3.6).to('#ok',{opacity:1,scale:1.15,duration:.3},3.8).to('#ok',{scale:1,duration:.2},4.1);
  ['#k1','#k2','#k3'].forEach((k,i)=>tp.to(k,{opacity:1,top:(70-i*5)+'%',duration:.35,ease:'bounce.out'},3.9+i*.15));
  tp.to({},{duration:.5});
+ // 6. 影片：從小框放大到全螢幕
+ window.__filmTL=gsap.to('#vw',{clipPath:'inset(0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'#film',start:'top top',end:'+=120%',scrub:1,pin:true,onEnter:()=>$('#vid').play().catch(()=>{}),onLeaveBack:()=>$('#vid').pause()}});
  // 4. 產品：橫向滑動
  if(big){
   const track=$('#track');
@@ -474,29 +532,22 @@ mm.add({big:'(min-width:861px)',small:'(max-width:860px)',ok:'(prefers-reduced-m
   flipTL({trigger:'#flip',containerAnimation:th,start:'left 100%',end:'right 0%',scrub:true});
   bookTL('#book3',RB,{containerAnimation:th,start:'left 80%',end:'left 12%',scrub:true});
   bookTL('#book4',OV,{containerAnimation:th,start:'left 80%',end:'left 12%',scrub:true});
-  gsap.from('#cn5,#cn1',{yPercent:-160,duration:1,ease:'bounce.out',stagger:.15,scrollTrigger:{trigger:'#coinst',containerAnimation:th,start:'left 80%'}});
+  gsap.from('#cn5,#cn1',{yPercent:-60,opacity:0,duration:1.4,ease:'power3.out',stagger:.2,scrollTrigger:{trigger:'#coinst',containerAnimation:th,start:'left 80%'}});
   gsap.from('#fan img',{y:160,rotation:0,opacity:0,stagger:.08,ease:'back.out(1.6)',scrollTrigger:{trigger:'#fan',containerAnimation:th,start:'left 85%',end:'left 45%',scrub:1}});
  }else{
   gsap.to('#cabOpen',{opacity:1,scrollTrigger:{trigger:'#cab',start:'top 70%',end:'top 30%',scrub:true}});
   flipTL({trigger:'#flip',start:'top 85%',end:'bottom 5%',scrub:true});
   bookTL('#book3',RB,{start:'top 85%',end:'bottom 10%',scrub:true});
   bookTL('#book4',OV,{start:'top 85%',end:'bottom 10%',scrub:true});
-  gsap.from('#cn5,#cn1',{yPercent:-160,duration:1,ease:'bounce.out',stagger:.15,scrollTrigger:{trigger:'#coinst',start:'top 75%'}});
+  gsap.from('#cn5,#cn1',{yPercent:-60,opacity:0,duration:1.4,ease:'power3.out',stagger:.2,scrollTrigger:{trigger:'#coinst',start:'top 75%'}});
  }
  // 5. 歷程：線畫過去、數字跳
  {const st=$$('#tl>div:not(.rail)');gsap.to('#tlFill',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 80%',end:'top 40%',scrub:true,onUpdate:s=>{st.forEach((d,i)=>d.classList.toggle('on',s.progress>=i/4-.001));$('#tl').classList.toggle('go',s.progress>.98)}}});}
  $$('[data-n]').forEach(b=>{const o={v:0};gsap.to(o,{v:+b.dataset.n,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 85%'},onUpdate:()=>b.textContent=Math.round(o.v).toLocaleString()})});
- // 6. 影片：從小框放大到全螢幕
- gsap.to('#vw',{clipPath:'inset(0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'#film',start:'top top',end:'+=120%',scrub:1,pin:true,onEnter:()=>$('#vid').play().catch(()=>{}),onLeaveBack:()=>$('#vid').pause()}});
  // 7. 結尾：蓋印
  gsap.from('#seal',{scale:2.6,rotation:-14,opacity:0,ease:'back.out(2.2)',duration:.7,scrollTrigger:{trigger:'#seal',start:'top 85%'}});
 });
 
-// 背了又忘：方名飄散
-const FORMS=['四物湯','小柴胡湯','補中益氣湯','六味地黃丸','逍遙散','麻黃湯','桂枝湯','二陳湯','四君子湯','銀翹散','血府逐瘀湯','歸脾湯','半夏瀉心湯','龍膽瀉肝湯','五苓散','溫膽湯','酸棗仁湯','葛根湯','平胃散','理中丸'];
-$('#fl').innerHTML=FORMS.map(f=>`<span style="left:${(Math.random()*88).toFixed(1)}%;top:${(Math.random()*92).toFixed(1)}%;font-size:${16+Math.random()*26|0}px;opacity:${(.08+Math.random()*.16).toFixed(2)}">${f}</span>`).join('');
-// 結尾藥名飄落
-$('#rain').innerHTML=HERBS.map(h=>`<span style="left:${(Math.random()*96).toFixed(1)}%;--r:${(Math.random()*80-40)|0}deg;font-size:${16+Math.random()*14|0}px;animation-duration:${(9+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s">${h}</span>`).join('');
 // 試玩：抓一帖
 const RX=[['四物湯',['當歸','川芎','白芍','熟地黃']],['四君子湯',['人參','白朮','茯苓','甘草']],['麻黃湯',['麻黃','桂枝','杏仁','甘草']],['桂枝湯',['桂枝','白芍','生薑','大棗','甘草']],['小柴胡湯',['柴胡','黃芩','人參','半夏','甘草','生薑','大棗']]];
 let ri=0,need=[],got=new Set(),miss=0,t0=0,tick=0,fin=false;
@@ -542,12 +593,6 @@ function win(){
 }
 $('#nx').addEventListener('click',()=>{ri++;deal()});
 deal(true);
-// 磁吸按鈕
-$$('#snd,#nx').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.3})});b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
-// 圖片 3D 傾斜＋反光
-if(matchMedia('(hover:hover)').matches)$$('.pn .pic:not(.flip):not(.book3),.test img').forEach(el=>{
- el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(el,{rotationY:x*12,rotationX:-y*10,transformPerspective:900,duration:.4,ease:'power2.out'});el.style.setProperty('--gx',(x+.5)*100+'%');el.style.setProperty('--gy',(y+.5)*100+'%')});
- el.addEventListener('pointerleave',()=>gsap.to(el,{rotationY:0,rotationX:0,duration:.8,ease:'elastic.out(1,.5)'}))});
 // 開場滑鼠視差
 if(matchMedia('(hover:hover)').matches)$('#wall').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gsap.to('.wall .hero',{x:-x*36,y:-y*24,duration:1.2,ease:'power3.out'});gsap.to('#ttl',{x:x*24,y:y*14,duration:1.2,ease:'power3.out'})});
 
@@ -561,6 +606,19 @@ if(matchMedia('(hover:hover)').matches)$('#wall').addEventListener('pointermove'
 // 藥牌扇形：滑鼠移過去會抬起
 $$('#fan img').forEach(im=>{im.addEventListener('pointerenter',()=>im.style.transform=`translateY(-30px) rotate(${im.dataset.r}deg) scale(1.08)`);im.addEventListener('pointerleave',()=>im.style.transform=`translateY(0) rotate(${im.dataset.r}deg)`)});
 const v=$('#vid'),snd=$('#snd');($('#full')||{addEventListener(){}}).addEventListener('click',()=>{v.currentTime=0;v.muted=false;v.loop=false;snd.textContent='關聲音';v.controls=true;v.play().catch(()=>{});const f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(f)try{const r=f.call(v);r&&r.catch&&r.catch(()=>{})}catch(e){}});const ex=()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement){v.controls=false;v.loop=true}};document.addEventListener('fullscreenchange',ex);document.addEventListener('webkitfullscreenchange',ex);v.addEventListener('webkitendfullscreen',()=>{v.controls=false;v.loop=true});snd.addEventListener('click',()=>{v.muted=!v.muted;snd.textContent=v.muted?'開聲音':'關聲音';v.play().catch(()=>{})});
+// 名詞小卡：滑鼠移上去或點一下就有解釋
+const DEF={'藥斗':'每個人面前的卡托。抓到的藥牌插在上面，牌面朝自己，別人看不到。','藥櫃區':'桌子中間翻開的 5 張藥牌，誰都能拿；拿走一張就馬上補一張。','方劑列':'桌上翻開的 10 張方劑卡，大家搶著湊；越左邊越舊，一輪沒人成方就淘汰最舊的。','藥引子':'萬用牌，可以代替任何一味藥，但要說出代替的是哪一味。','成方':'湊齊一首方的全部藥材，唸出方名和組成、亮牌，就能拿走方劑卡、領銅錢。','質疑':'有人成方時，誰都可以喊「質疑」，翻開方劑卡內頁核對組成。喊錯沒有懲罰。','放炮':'成方說錯了：這次不算，亮出的牌丟進廢牌堆。不扣分，但回合直接結束。'};
+const tip=$('#tip');let tipOn=null;
+const showTip=el=>{const k=el.dataset.t;tip.innerHTML='<b>'+k+'</b>'+DEF[k];const r=el.getBoundingClientRect();tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12),y=r.top-h-12;if(y<12)y=r.bottom+12;tip.style.left=x+'px';tip.style.top=y+'px';tipOn=el};
+const hideTip=()=>{tip.classList.remove('on');tipOn=null};
+$$('.term').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',el.dataset.t+'：'+DEF[el.dataset.t]);
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showTip(el)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hideTip()});
+ el.addEventListener('click',e=>{e.stopPropagation();showTip(el)});el.addEventListener('focus',()=>showTip(el));el.addEventListener('blur',hideTip)});
+addEventListener('click',()=>tipOn&&hideTip());addEventListener('scroll',()=>tipOn&&hideTip(),{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+// 開場「看影片」：捲到影片並開聲音播放
+$('#watch').addEventListener('click',()=>{const v=$('#vid'),snd=$('#snd');v.muted=false;snd.textContent='關聲音';try{v.currentTime=0}catch(e){}v.play().catch(()=>{});
+ const st=window.__filmTL&&window.__filmTL.scrollTrigger;const y=st?st.end:($('#film').getBoundingClientRect().top+scrollY);
+ lenis?lenis.scrollTo(y,{duration:2.4}):scrollTo({top:y,behavior:'smooth'})});
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 </script>
