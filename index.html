@@ -431,10 +431,10 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,18px);color:var(--m
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-(()=>{const v=document.getElementById('vid'),u='img/film80/film.m3u8';
+(()=>{const v=document.getElementById('vid'),u='img/film80v3/film.m3u8';
  if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:16});h.loadSource(u);h.attachMedia(v);window.__hls=h}
  else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u}
- else{v.src='img/film80/seg00.mp4'}
+ else{v.src='img/film80v3/seg00.mp4'}
 })();
 </script>
 
